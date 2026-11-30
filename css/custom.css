@@ -107,6 +107,24 @@ body {
   box-sizing: border-box;
 }
 
+.cover-container {
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cover-container h1,
+.cover-container h2,
+.cover-container p,
+.cover-container div {
+  text-align: center !important;
+}
+
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
