@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вступ до табличних процесорів & Google Таблиць</title>
+  <meta name="description" content="Інтерактивна вступна лекція-презентація з табличних процесорів та Google Таблиць для студентів">
+
+  <!-- Favicon (Google Sheets style svg) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230F9D58'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 4h5v3h-5V7zm0 5h5v3h-5v-3zM5 7h6v3H5V7zm0 5h6v3H5v-3zm0 5h6v3H5v-3zm8 3v-3h5v3h-5z'/></svg>">
+
+  <!-- Reveal.js 5.1.0 CSS via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css" id="theme">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glow -->
+  <div class="bg-glow"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-navbar">
+    <div class="nav-brand">
+      <svg viewBox="0 0 24 24" fill="#0F9D58" width="24" height="24">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 4h5v3h-5V7zm0 5h5v3h-5v-3zM5 7h6v3H5V7zm0 5h6v3H5v-3zm0 5h6v3H5v-3zm8 3v-3h5v3h-5z"/>
+      </svg>
+      <span>Табличні процесори & Google Таблиці</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" id="btn-overview" title="Режим огляду всіх слайдів (Esc)">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <span>Огляд (Esc)</span>
+      </button>
+      <button class="nav-btn" id="btn-shortcuts" title="Гарячі клавіші (?)">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Підказки (?)</span>
+      </button>
+      <button class="nav-btn nav-btn-primary" id="btn-fullscreen" title="На весь екран (F)">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        <span>Екран (F)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bottom Helper Hint -->
+  <div class="footer-hint">
+    <span>Навігація:</span>
+    <kbd>→</kbd> <kbd>Space</kbd> вперед &bull; <kbd>←</kbd> назад &bull; <kbd>S</kbd> нотатки спікера
+  </div>
+
+  <!-- Reveal Slides Main Container -->
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: COVER / TITLE -->
+      <section data-transition="zoom">
+        <div class="slide-container" style="text-align: center; align-items: center;">
+          <div class="badge badge-green">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+            Вступний курс &bull; Практична лекція №1
+          </div>
+          <h1 style="font-size: 2.7em; margin: 10px 0 16px 0;">
+            Табличні процесори &<br>
+            <span style="color: #34D399;">Google Таблиці</span>
+          </h1>
+          <p style="font-size: 1.15em; max-width: 780px; margin: 0 auto 32px auto; color: #CBD5E1;">
+            Від першого знайомства з інтерфейсом до обчислень, формул, естетичного оформлення та аналітичних діаграм.
+          </p>
+
+          <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 30px;">
+            <div class="pill">⌨️ Натисніть <strong>Space</strong> або <strong>→</strong> для перегляду</div>
+            <div class="pill">💡 <strong>Esc</strong> — огляд усіх слайдів</div>
+            <div class="pill">📊 Хмарний практикум</div>
+          </div>
+
+          <div style="font-size: 0.85em; color: #64748B;">
+            Спеціально розроблено для інтерактивного навчання студентів &bull; GitHub Pages
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: ЧОМУ ТАБЛИЧНІ ПРОЦЕСОРИ ТАКІ ВАЖЛИВІ -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-blue">Контекст & Фундамент</div>
+          <h2>Що таке табличний процесор і чому це основа цифрового світу?</h2>
+          
+          <div class="grid-2" style="margin-top: 15px;">
+            <div class="card card-blue">
+              <h3 style="color: #60A5FA;">📄 Звичайний текст (Docs / Word)</h3>
+              <p style="font-size: 0.9em; margin-bottom: 12px;">
+                Добре підходить для читання та друку, але:
+              </p>
+              <ul style="font-size: 0.85em; padding-left: 20px; line-height: 1.6;">
+                <li>Дані <strong>статичні</strong> — текст не вміє рахувати сам.</li>
+                <li>Якщо змінилася одна цифра — треба власноруч перераховувати всі суми на калькуляторі.</li>
+                <li>Неможливо зручно фільтрувати, сортувати 1000 записів чи шукати взаємозв'язки.</li>
+              </ul>
+            </div>
+
+            <div class="card card-primary">
+              <h3 style="color: #34D399;">⚡ Табличний процесор (Sheets)</h3>
+              <p style="font-size: 0.9em; margin-bottom: 12px;">
+                Це <strong>жива обчислювальна машина</strong>:
+              </p>
+              <ul style="font-size: 0.85em; padding-left: 20px; line-height: 1.6;">
+                <li><strong>Динамічний перерахунок</strong>: змінили вхідне число — за долі секунди оновилися всі підсумки, податки й діаграми.</li>
+                <li><strong>Структурованість</strong>: сувора координатна сітка стовпців та рядків.</li>
+                <li><strong>Універсальність</strong>: від планування особистого бюджету до бізнес-аналітики світових компаній.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px; padding: 14px 20px; background: rgba(30, 41, 59, 0.4); border-color: #334155;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 0.88rem;">
+              <span style="font-size: 1.3rem;">💡</span>
+              <span><strong>Цікавий факт:</strong> Перший електронний табличний процесор <em>VisiCalc</em> (1979) зробив комп'ютер Apple II незамінним інструментом для бізнесу та створив ринок персональних ПК!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ЕКОСИСТЕМА: ЧОМУ GOOGLE ТАБЛИЦІ? -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">Вибір платформи</div>
+          <h2>Світ електронних таблиць: Чому ми обираємо Google Sheets?</h2>
+          
+          <div class="grid-4" style="margin-top: 15px;">
+            <div class="card">
+              <div class="feature-icon">☁️</div>
+              <h3 style="font-size: 1.1em; margin: 10px 0 8px 0;">Працює всюди</h3>
+              <p style="font-size: 0.82em;">
+                Доступ у будь-якому браузері. Не потребує встановлення, ключів активації чи оновлень. Працює на Windows, Mac, Linux та смартфонах.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon blue">👥</div>
+              <h3 style="font-size: 1.1em; margin: 10px 0 8px 0;">Спільна робота</h3>
+              <p style="font-size: 0.82em;">
+                Кілька студентів можуть одночасно працювати в одній таблиці, бачити курсори одне одного та коментувати комірки в реальному часі.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon yellow">💾</div>
+              <h3 style="font-size: 1.1em; margin: 10px 0 8px 0;">Автозбереження</h3>
+              <p style="font-size: 0.82em;">
+                Кожен клік і натискання клавіші зберігаються автоматично на Google Диску. Більше жодних втрачених файлів через раптове вимкнення!
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon red">🕒</div>
+              <h3 style="font-size: 1.1em; margin: 10px 0 8px 0;">Історія версій</h3>
+              <p style="font-size: 0.82em;">
+                "Машина часу": завжди можна переглянути, хто і що змінив 5 хвилин чи тиждень тому, або повернутися до попередньої версії в 1 клік.
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <span class="pill" style="font-size: 0.9em; padding: 6px 16px;">
+              ⚡ Навички, здобуті в Google Таблицях, на <strong>95% ідентичні</strong> роботі в Microsoft Excel!
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: АНАТОМІЯ СІТКИ (ІНТЕРАКТИВНИЙ ТРЕНАЖЕР) -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">Інтерактивна модель</div>
+          <h2>Анатомія таблиці: Рядки, Стовпці, Комірки</h2>
+
+          <div class="grid-2" style="align-items: start;">
+            <!-- Left: Concepts explanation -->
+            <div>
+              <p style="font-size: 0.9em; margin-bottom: 14px;">
+                Таблиця організована у вигляді двовимірної декартової сітки:
+              </p>
+
+              <div class="feature-box">
+                <div class="feature-icon">🔤</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Стовпці (Columns)</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Позначаються латинськими літерами: <code class="code-font" style="color: #38BDF8;">A, B, C ... Z, AA, AB...</code></p>
+                </div>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-icon blue">🔢</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Рядки (Rows)</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Нумеруються цілими додатними числами: <code class="code-font" style="color: #60A5FA;">1, 2, 3, 4, 5...</code></p>
+                </div>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-icon yellow">🎯</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Комірка (Cell) та її Адреса</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Перетин стовпця і рядка. Наприклад: <code class="code-font" style="color: #FBBF24;">B3</code>, <code class="code-font" style="color: #FBBF24;">A1</code>, <code class="code-font" style="color: #FBBF24;">C5</code>.</p>
+                </div>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-icon red">📦</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Діапазон (Range)</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Прямокутна група комірок через двокрапку: <code class="code-font" style="color: #F87171;">A1:B4</code> (від лівої верхньої до правої нижньої).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Live Grid -->
+            <div>
+              <div class="interactive-sheet">
+                <!-- Toolbar Simulation -->
+                <div class="sheet-toolbar">
+                  <div class="sheet-namebox" id="sheet-name-box">B2</div>
+                  <div class="sheet-fx-icon">fx</div>
+                  <input type="text" class="sheet-formulabar" id="sheet-formula-input" value="Ноутбук Dell" readonly>
+                </div>
+
+                <!-- Spreadsheet grid -->
+                <table class="sheet-table" id="demo-sheet-table">
+                  <thead>
+                    <tr>
+                      <th class="row-hdr"></th>
+                      <th>A</th>
+                      <th class="active-hdr">B</th>
+                      <th>C</th>
+                      <th>D</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th class="row-hdr">1</th>
+                      <td data-col="0" data-row="0" data-type="Текст" data-desc="Заголовок стовпця">ID</td>
+                      <td data-col="1" data-row="0" data-type="Текст" data-desc="Заголовок стовпця">Товар</td>
+                      <td data-col="2" data-row="0" data-type="Текст" data-desc="Заголовок стовпця">Кількість</td>
+                      <td data-col="3" data-row="0" data-type="Текст" data-desc="Заголовок стовпця">Ціна (грн)</td>
+                    </tr>
+                    <tr>
+                      <th class="row-hdr active-hdr">2</th>
+                      <td data-col="0" data-row="1" data-type="Число" data-desc="Унікальний числовий ідентифікатор">101</td>
+                      <td class="selected" data-col="1" data-row="1" data-type="Текст" data-desc="Текстовий опис товару">Ноутбук Dell</td>
+                      <td data-col="2" data-row="1" data-type="Число" data-desc="Кількість одиниць (ціле число)">5</td>
+                      <td data-col="3" data-row="1" data-type="Число" data-desc="Грошовий формат">24500</td>
+                    </tr>
+                    <tr>
+                      <th class="row-hdr">3</th>
+                      <td data-col="0" data-row="2" data-type="Число" data-desc="Унікальний числовий ідентифікатор">102</td>
+                      <td data-col="1" data-row="2" data-type="Текст" data-desc="Текстовий опис товару">Миша Logitech</td>
+                      <td data-col="2" data-row="2" data-type="Число" data-desc="Кількість одиниць">12</td>
+                      <td data-col="3" data-row="2" data-type="Число" data-desc="Грошовий формат">850</td>
+                    </tr>
+                    <tr>
+                      <th class="row-hdr">4</th>
+                      <td data-col="0" data-row="3" data-type="Число" data-desc="Унікальний числовий ідентифікатор">103</td>
+                      <td data-col="1" data-row="3" data-type="Текст" data-desc="Текстовий опис товару">Клавіатура Keychron</td>
+                      <td data-col="2" data-row="3" data-type="Число" data-desc="Кількість одиниць">8</td>
+                      <td data-col="3" data-row="3" data-type="Число" data-desc="Грошовий формат">3200</td>
+                    </tr>
+                    <tr>
+                      <th class="row-hdr">5</th>
+                      <td data-col="0" data-row="4" data-type="Текст" data-desc="Підсумковий рядок" style="font-weight: 600;">Разом:</td>
+                      <td data-col="1" data-row="4" data-type="Формула" data-formula="=COUNTA(B2:B4)" data-desc="Формула підрахунку позицій" style="color: #38BDF8;">3 позиції</td>
+                      <td data-col="2" data-row="4" data-type="Формула" data-formula="=SUM(C2:C4)" data-desc="Формула підсумовування кількості" style="color: #34D399; font-weight: 700;">25</td>
+                      <td data-col="3" data-row="4" data-type="Формула" data-formula="=AVERAGE(D2:D4)" data-desc="Середня вартість товарів" style="color: #FBBF24; font-weight: 700;">9516.67</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div style="padding: 10px 14px; background: #131B2E; border-top: 1px solid #334155; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    Тип: <strong id="sheet-cell-info-type" style="color: #38BDF8;">Текст</strong> &bull; 
+                    <span id="sheet-cell-info-desc" style="color: #94A3B8;">Текстовий опис товару</span>
+                  </div>
+                  <span style="font-size: 0.72rem; color: #64748B;">Клікніть будь-яку комірку 👆</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ОГЛЯД ІНТЕРФЕЙСУ GOOGLE SHEETS -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-yellow">Орієнтування на місцевості</div>
+          <h2>Анатомія інтерфейсу Google Таблиць</h2>
+
+          <div class="grid-3" style="margin-top: 10px;">
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #34D399; margin-bottom: 6px;">1️⃣ Назва та Меню</div>
+              <p style="font-size: 0.82em;">
+                Вгорі ліворуч: назва файлу (клікніть, щоб перейменувати), папка на Google Диску та хмарна іконка статусу збереження.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #60A5FA; margin-bottom: 6px;">2️⃣ Панель інструментів</div>
+              <p style="font-size: 0.82em;">
+                Швидкий доступ до стилів: шрифт, розмір, жирний, курсив, колір тексту, колір заливки, межі, формати валюти й відсотків.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #FBBF24; margin-bottom: 6px;">3️⃣ Рядок формул (fx)</div>
+              <p style="font-size: 0.82em;">
+                Показує реальний "двигун" комірки. Якщо в комірці видно число <code>50</code>, тут може бути записано <code>=25*2</code> або <code>=SUM(A1:A5)</code>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #F87171; margin-bottom: 6px;">4️⃣ Вкладки аркушів</div>
+              <p style="font-size: 0.82em;">
+                Внизу ліворуч: кнопки додавання аркушів (+), перейменування, дублювання та колірне маркування вкладок.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #A78BFA; margin-bottom: 6px;">5️⃣ Кнопка «Поділитися»</div>
+              <p style="font-size: 0.82em;">
+                Вгорі праворуч: налаштування прав доступу (<em>Переглядач, Коментатор, Редактор</em>) за email або загальним посиланням.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.4rem; color: #38BDF8; margin-bottom: 6px;">6️⃣ Рядок швидких підсумків</div>
+              <p style="font-size: 0.82em;">
+                Внизу праворуч: коли ви виділяєте діапазон чисел, таблиця миттєво показує суму, середнє, мінімум чи кількість без формул!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: ТИПИ ДАНИХ ТА ГОЛОВНА ПАСТКА НОВАЧКА -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-blue">Фундаментальні концепції</div>
+          <h2>Типи даних у комірках: Перша пастка новачка!</h2>
+
+          <div class="grid-2" style="margin-top: 15px;">
+            <div>
+              <p style="font-size: 0.9em; margin-bottom: 12px;">
+                Табличний процесор автоматично визначає тип вмісту за правилами:
+              </p>
+
+              <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="color: #38BDF8;">📝 Текст (Рядок)</strong>
+                  <span class="pill" style="font-size: 0.75rem;">Вирівнюється ЛІВОРУЧ</span>
+                </div>
+                <p style="font-size: 0.8em; margin: 4px 0 0 0;">Імена, назви, артикули, коментарі. З ними не можна рахувати суму.</p>
+              </div>
+
+              <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="color: #34D399;">🔢 Числа</strong>
+                  <span class="pill" style="font-size: 0.75rem;">Вирівнюються ПРАВОРУЧ</span>
+                </div>
+                <p style="font-size: 0.8em; margin: 4px 0 0 0;">Цілі числа, дроби, відсотки, валюта. Основа для математичних розрахунків.</p>
+              </div>
+
+              <div class="card" style="padding: 14px 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="color: #FBBF24;">📅 Дати та Час</strong>
+                  <span class="pill" style="font-size: 0.75rem;">Вирівнюються ПРАВОРУЧ</span>
+                </div>
+                <p style="font-size: 0.8em; margin: 4px 0 0 0;">Для комп'ютера дата — це кількість днів від 30 грудня 1899 року!</p>
+              </div>
+            </div>
+
+            <!-- Trap Box -->
+            <div class="card card-primary" style="background: linear-gradient(135deg, rgba(217, 48, 37, 0.1) 0%, rgba(21, 29, 47, 0.95) 100%); border-color: rgba(217, 48, 37, 0.4);">
+              <h3 style="color: #F87171; display: flex; align-items: center; gap: 8px;">
+                <span>⚠️</span> Головна пастка: Кома чи Крапка?
+              </h3>
+              <p style="font-size: 0.85em; line-height: 1.5; margin-bottom: 14px;">
+                У Google Таблицях роздільник десяткових дробів залежить від мовних налаштувань (локалі):
+              </p>
+
+              <div style="background: #0F172A; border-radius: 8px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-bottom: 12px; border: 1px solid #334155;">
+                <div style="color: #34D399; margin-bottom: 6px;">
+                  В Україні: <span style="background: rgba(15,157,88,0.2); padding: 2px 6px; border-radius: 4px;">12,5</span> &nbsp; (з комою — ЧИСЛО ✅)
+                </div>
+                <div style="color: #F87171;">
+                  Якщо ввести: <span style="background: rgba(217,48,37,0.2); padding: 2px 6px; border-radius: 4px;">12.5</span> &nbsp; (з крапкою — ТЕКСТ ❌)
+                </div>
+              </div>
+
+              <p style="font-size: 0.8em; color: #CBD5E1; margin: 0;">
+                🔍 <strong>Як перевірити себе:</strong> подивіться на вирівнювання в комірці. Якщо ваше число "прилипло" до <strong>лівого краю</strong> — таблиця вважає його звичайним текстом і не зможе додати до суми!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: МАРКЕР АВТОЗАПОВНЕННЯ (FILL HANDLE) -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">Суперсила продуктивності</div>
+          <h2>Маркер автозаповнення: Магія синього квадратика</h2>
+
+          <div class="grid-2" style="margin-top: 15px; align-items: center;">
+            <div>
+              <p style="font-size: 0.9em; margin-bottom: 16px;">
+                Коли ви виділяєте будь-яку комірку, в її правому нижньому кутку з'являється крихітний квадратик — <strong>Fill Handle</strong>.
+              </p>
+
+              <div class="feature-box">
+                <div class="feature-icon">📈</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Числові ряди та прогресії</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Введіть <code>1</code> і <code>2</code>, виділіть обидві комірки і потягніть вниз: таблиця сама продовжить: <code>3, 4, 5, 6... 100</code>.</p>
+                </div>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-icon blue">📆</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Календарні списки</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Введіть <code>Понеділок</code> або <code>Січень</code> — протягніть, і дні або місяці з'являться автоматично!</p>
+                </div>
+              </div>
+
+              <div class="feature-box">
+                <div class="feature-icon yellow">⚡</div>
+                <div>
+                  <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Копіювання формул</h4>
+                  <p style="margin: 2px 0 0 0; font-size: 0.82em;">Напишіть розрахунок для одного верхнього рядка. Подвійний клік на квадратик розмножить формулу на 10 000 рядків за 1 секунду!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-blue" style="text-align: center; padding: 30px;">
+              <div style="font-size: 0.9rem; color: #94A3B8; margin-bottom: 16px;">Візуалізація маркера:</div>
+              
+              <div class="fill-handle-box">
+                <span>=A2 * B2</span>
+                <div class="fill-dot" title="Маркер автозаповнення (Fill Handle)"></div>
+              </div>
+
+              <div style="margin-top: 24px; font-size: 0.85rem; color: #CBD5E1; line-height: 1.5;">
+                <div style="margin-bottom: 6px;">🖱️ <strong>Потягнути мишею:</strong> копіювання в будь-якому напрямку.</div>
+                <div>⚡ <strong>Подвійний клік:</strong> миттєве заповнення до кінця сусіднього стовпця!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ФОРМУЛИ ТА ОБЧИСЛЕННЯ (ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР) -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-yellow">Серце таблиць</div>
+          <h2>Формули та Функції: Змушуємо комп'ютер рахувати</h2>
+
+          <div class="grid-2" style="margin-top: 15px; align-items: start;">
+            <!-- Formula concepts -->
+            <div>
+              <div class="card card-yellow" style="margin-bottom: 16px; padding: 16px 20px;">
+                <h3 style="color: #FBBF24; margin-bottom: 8px; font-size: 1.1em;">
+                  Знак <code style="font-size: 1.3em;">=</code> — пароль для запуску формули!
+                </h3>
+                <p style="font-size: 0.85em; margin: 0; line-height: 1.5;">
+                  Якщо ви введете в комірку <code>5+5</code> — таблиця просто збереже цей текст.<br>
+                  Якщо ви введете <code>=5+5</code> — таблиця миттєво порахує і покаже <code>10</code>.
+                </p>
+              </div>
+
+              <p style="font-size: 0.88em; margin-bottom: 10px;">
+                <strong>Головне правило аналітика:</strong> ніколи не підставляйте числа вручну, посилайтеся на адреси комірок!
+              </p>
+
+              <div style="background: #0F172A; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">
+                <span style="color: #F87171;">❌ Погано:</span> =100 * 5<br>
+                <span style="color: #34D399;">✅ Правильно:</span> =A2 * B2
+              </div>
+            </div>
+
+            <!-- Live Formula Playground -->
+            <div class="formula-playground">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <span style="font-weight: 600; color: #FFFFFF; font-size: 0.95rem;">🧮 Інтерактивний симулятор розрахунку</span>
+                <span class="pill" style="font-size: 0.72rem; color: #34D399;">Змініть числа:</span>
+              </div>
+
+              <div class="formula-input-row">
+                <span style="width: 130px; font-size: 0.85rem; color: #94A3B8;">Ціна (A2):</span>
+                <input type="number" id="calc-price" class="calc-input" value="1200">
+                <span style="font-size: 0.85rem; color: #94A3B8;">грн</span>
+              </div>
+
+              <div class="formula-input-row">
+                <span style="width: 130px; font-size: 0.85rem; color: #94A3B8;">Кількість (B2):</span>
+                <input type="number" id="calc-qty" class="calc-input" value="3">
+                <span style="font-size: 0.85rem; color: #94A3B8;">шт</span>
+              </div>
+
+              <div class="formula-input-row">
+                <span style="width: 130px; font-size: 0.85rem; color: #94A3B8;">Знижка (C2):</span>
+                <input type="number" id="calc-discount" class="calc-input" value="10">
+                <span style="font-size: 0.85rem; color: #94A3B8;">%</span>
+              </div>
+
+              <div style="background: #1F2937; padding: 12px; border-radius: 8px; margin-top: 14px; border: 1px solid #374151;">
+                <div style="font-size: 0.75rem; color: #9CA3AF; margin-bottom: 4px;">ФОРМУЛА В КОМІРЦІ D2:</div>
+                <div id="calc-formula-display" style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-bottom: 8px;">
+                  <span style="color:#60A5FA;">=(A2 * B2)</span> * (1 - <span style="color:#FBBF24;">C2%</span>) &nbsp;➜&nbsp; <strong style="color:#34D399;">3240.00 ₴</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #374151; padding-top: 8px;">
+                  <span style="font-size: 0.82rem; color: #D1D5DB;">Результат на екрані:</span>
+                  <span id="calc-result" style="font-size: 1.2rem; font-weight: 700; color: #34D399; font-family: 'JetBrains Mono', monospace;">3240.00 ₴</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: ДОРОЖНЯ КАРТА КУРСУ (ROADMAP) -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">План навчання</div>
+          <h2>Дорожня карта: Що ми вивчимо на практичних заняттях</h2>
+
+          <div class="grid-4" style="margin-top: 15px;">
+            <div class="card card-primary">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">📥 Модуль 1</div>
+              <h3 style="font-size: 1.05em; margin: 4px 0 8px 0; color: #34D399;">Введення даних</h3>
+              <ul style="font-size: 0.78em; padding-left: 16px; line-height: 1.5; margin: 0;">
+                <li>Швидке введення & гарячі клавіші</li>
+                <li>Автозаповнення списків</li>
+                <li>Імпорт файлів (CSV, Excel)</li>
+                <li>Закріплення заголовків (Freeze)</li>
+              </ul>
+            </div>
+
+            <div class="card card-blue">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">🎨 Модуль 2</div>
+              <h3 style="font-size: 1.05em; margin: 4px 0 8px 0; color: #60A5FA;">Оформлення & Стиль</h3>
+              <ul style="font-size: 0.78em; padding-left: 16px; line-height: 1.5; margin: 0;">
+                <li>Форматування чисел, дат, валют</li>
+                <li>Колірні палітри та межі</li>
+                <li>Чергування рядків (Zebra pattern)</li>
+                <li><strong>Умовне форматування</strong> (світлофори, теплові карти)</li>
+              </ul>
+            </div>
+
+            <div class="card card-yellow">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">🧮 Модуль 3</div>
+              <h3 style="font-size: 1.05em; margin: 4px 0 8px 0; color: #FBBF24;">Формули & Функції</h3>
+              <ul style="font-size: 0.78em; padding-left: 16px; line-height: 1.5; margin: 0;">
+                <li>Базові обчислення (+ - * /)</li>
+                <li>Функції <code>SUM</code>, <code>AVERAGE</code>, <code>COUNT</code></li>
+                <li>Логічна функція <code>IF</code></li>
+                <li>Абсолютні посилання з <code>$</code> ($A$1)</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-color: rgba(168, 85, 247, 0.4); background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(21, 29, 47, 0.95) 100%);">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">📊 Модуль 4</div>
+              <h3 style="font-size: 1.05em; margin: 4px 0 8px 0; color: #C084FC;">Діаграми & Звіти</h3>
+              <ul style="font-size: 0.78em; padding-left: 16px; line-height: 1.5; margin: 0;">
+                <li>Стовпчасті та лінійні графіки</li>
+                <li>Кругові діаграми структури</li>
+                <li>Налаштування підписів і легенди</li>
+                <li>Створення фінального міні-дашборду</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <span class="pill" style="font-size: 0.9em; padding: 6px 16px; background: rgba(15, 157, 88, 0.15); border-color: rgba(15, 157, 88, 0.4);">
+              🚀 Мета курсу: перетворити таблиці на ваш найшвидший аналітичний інструмент для навчання та майбутньої роботи!
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: ЗОЛОТІ ПРАВИЛА ТАБЛИЧНОЇ ГІГІЄНИ -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-yellow">Практичні поради</div>
+          <h2>5 золотих правил табличної гігієни</h2>
+
+          <div class="grid-2" style="margin-top: 15px;">
+            <div class="feature-box">
+              <div class="feature-icon">1️⃣</div>
+              <div>
+                <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Один стовпчик — один тип даних</h4>
+                <p style="margin: 3px 0 0 0; font-size: 0.82em;">Не пишіть у стовпці ціни текст <code>"500 грн"</code>. Пишіть число <code>500</code>, а знак валюти налаштуйте через формат!</p>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon blue">2️⃣</div>
+              <div>
+                <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Уникайте об'єднання комірок (Merge Cells)</h4>
+                <p style="margin: 3px 0 0 0; font-size: 0.82em;">Об'єднання комірок всередині даних — ворог №1. Воно блокує сортування, фільтрацію та руйнує формули.</p>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon yellow">3️⃣</div>
+              <div>
+                <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Чіткий перший рядок заголовків</h4>
+                <p style="margin: 3px 0 0 0; font-size: 0.82em;">Кожен стовпчик повинен мати унікальну, зрозумілу назву. Закріпіть перший рядок (<em>View &gt; Freeze &gt; 1 row</em>).</p>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon red">4️⃣</div>
+              <div>
+                <h4 style="margin: 0; font-size: 1em; color: #FFFFFF;">Не бійтеся помилок — є Ctrl + Z</h4>
+                <p style="margin: 3px 0 0 0; font-size: 0.82em;">У Google Sheets неможливо щось зламати назавжди. Будь-яку дію можна скасувати через <code>Ctrl + Z</code> або меню версій.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 16px; background: rgba(15, 157, 88, 0.08); border-color: rgba(15, 157, 88, 0.3); padding: 12px 20px;">
+            <div style="font-size: 0.88rem; display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 1.3rem;">💡</span>
+              <span><strong>Правило №5:</strong> Якщо ви робите однотипну дію вручну більше 3 разів — для цього точно існує формула або автозаповнення!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ІНТЕРАКТИВНИЙ БЛІЦ-КВІЗ -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">Перевір себе</div>
+          <h2>Інтерактивний експрес-квіз</h2>
+
+          <div class="grid-2 quiz-widget" style="margin-top: 15px;">
+            <div>
+              <p style="font-size: 0.95em; color: #FFFFFF; font-weight: 600; margin-bottom: 14px;">
+                Запитання: Який символ ОБОВ'ЯЗКОВО вказує таблиці, що в комірці записано формулу для обчислення?
+              </p>
+
+              <button class="quiz-option" data-correct="false" data-explanation="Значок решітки # використовується для помилок або тегів, але не формул.">
+                A) Символ решітки (#)
+              </button>
+
+              <button class="quiz-option" data-correct="false" data-explanation="fx позначає рядок формул в інтерфейсі, але в саму комірку не пишеться.">
+                B) Літери fx
+              </button>
+
+              <button class="quiz-option" data-correct="true" data-explanation="Саме знак рівності (=) вказує таблиці перейти з режиму тексту в режим обчислень!">
+                C) Знак рівності (=)
+              </button>
+
+              <button class="quiz-option" data-correct="false" data-explanation="Двокрапка використовується лише для діапазонів, наприклад A1:B10.">
+                D) Двокрапка (:)
+              </button>
+            </div>
+
+            <div>
+              <div class="quiz-card" style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
+                <div style="font-size: 0.9em; color: #94A3B8; margin-bottom: 10px;">Статус відповіді:</div>
+                <div class="quiz-feedback" style="font-size: 0.95rem;">
+                  <span style="color: #64748B;">Оберіть варіант відповіді ліворуч...</span>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #334155; font-size: 0.8rem; color: #94A3B8;">
+                  🎯 <em>Порада:</em> Завжди перевіряйте першим символом знак <code>=</code>, коли результат комірки відмовляється рахуватися!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: ПРАКТИЧНИЙ СТАРТ & ЗАВДАННЯ -->
+      <section>
+        <div class="slide-container">
+          <div class="badge badge-green">Перші кроки</div>
+          <h2>Ваше перше практичне завдання просто зараз</h2>
+
+          <div class="grid-3" style="margin-top: 15px;">
+            <div class="card">
+              <div style="font-size: 1.5rem; color: #34D399; margin-bottom: 8px;">Крок 1</div>
+              <h3 style="font-size: 1em; margin-bottom: 6px;">Відкрийте Google Sheets</h3>
+              <p style="font-size: 0.82em;">
+                Перейдіть за посиланням <a href="https://sheets.google.com" target="_blank" style="color: #38BDF8; text-decoration: underline;">sheets.google.com</a> або відкрийте через меню додатків Google (9 крапок). Створіть <em>Порожній файл</em>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.5rem; color: #60A5FA; margin-bottom: 8px;">Крок 2</div>
+              <h3 style="font-size: 1em; margin-bottom: 6px;">Назвіть документ</h3>
+              <p style="font-size: 0.82em;">
+                У лівому верхньому кутку введіть назву за шаблоном:<br>
+                <code class="code-font" style="color: #60A5FA; font-size: 0.9em;">Прізвище_Вступне_Завдання</code>
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="font-size: 1.5rem; color: #FBBF24; margin-bottom: 8px;">Крок 3</div>
+              <h3 style="font-size: 1em; margin-bottom: 6px;">Створіть табличку</h3>
+              <p style="font-size: 0.82em;">
+                Заповніть 3 стовпчики: <em>Товар</em>, <em>Кількість</em>, <em>Ціна</em>. Протестуйте автозаповнення та напишіть свою першу формулу вартості <code>=B2*C2</code>!
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top: 28px; text-align: center;">
+            <a href="https://sheets.new" target="_blank" class="nav-btn nav-btn-primary" style="font-size: 1rem; padding: 10px 24px; text-decoration: none;">
+              <span>⚡ Створити нову Google Таблицю (sheets.new)</span>
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: ФІНАЛ & ПИТАННЯ -->
+      <section data-transition="zoom">
+        <div class="slide-container" style="text-align: center; align-items: center;">
+          <div class="badge badge-green">Підсумок лекції</div>
+          <h1 style="font-size: 2.5em; margin: 12px 0;">Дякую за увагу!</h1>
+          <p style="font-size: 1.15em; max-width: 650px; color: #CBD5E1; margin: 0 auto 28px auto;">
+            Час для ваших запитань та переходу до першої практичної роботи в лабораторії.
+          </p>
+
+          <div class="grid-3" style="max-width: 800px; margin-bottom: 24px; text-align: left;">
+            <div class="card" style="padding: 16px;">
+              <strong style="color: #34D399;">Наступна тема:</strong>
+              <div style="font-size: 0.82rem; margin-top: 4px; color: #94A3B8;">Введення даних, типи комірок та імпорт зовнішніх списків.</div>
+            </div>
+
+            <div class="card" style="padding: 16px;">
+              <strong style="color: #60A5FA;">Матеріали:</strong>
+              <div style="font-size: 0.82rem; margin-top: 4px; color: #94A3B8;">Презентація доступна 24/7 онлайн на цьому веб-сайті.</div>
+            </div>
+
+            <div class="card" style="padding: 16px;">
+              <strong style="color: #FBBF24;">Підтримка:</strong>
+              <div style="font-size: 0.82rem; margin-top: 4px; color: #94A3B8;">Коментуйте комірки в спільних файлах під час виконання.</div>
+            </div>
+          </div>
+
+          <div style="font-size: 0.85rem; color: #64748B;">
+            Натисніть <kbd style="background: #1E293B; padding: 2px 6px; border-radius: 4px; border: 1px solid #475569;">Home</kbd> або <kbd style="background: #1E293B; padding: 2px 6px; border-radius: 4px; border: 1px solid #475569;">Esc</kbd> для повернення на початок або перегляду структури
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-overlay" id="shortcuts-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="btn-close-modal">&times;</button>
+      <h3 style="margin-top: 0; color: #FFFFFF; display: flex; align-items: center; gap: 8px;">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h12"/></svg>
+        Гарячі клавіші перегляду презентації
+      </h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Наступний слайд</span>
+          <div><kbd class="pill">Space</kbd> або <kbd class="pill">→</kbd></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Попередній слайд</span>
+          <div><kbd class="pill">←</kbd> або <kbd class="pill">Shift+Space</kbd></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Режим огляду сітки</span>
+          <kbd class="pill">Esc</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Повноекранний режим</span>
+          <kbd class="pill">F</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Нотатки спікера (Speaker View)</span>
+          <kbd class="pill">S</kbd>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #0F172A; border-radius: 6px;">
+          <span>Перейти на перший слайд</span>
+          <kbd class="pill">Home</kbd>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; font-size: 0.8rem; color: #94A3B8; text-align: center;">
+        Презентація також підтримує свайпи пальцем на планшетах та телефонах!
+      </div>
+    </div>
+  </div>
+
+  <!-- Reveal.js & Plugins JS via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+  
+  <!-- Presentation Logic -->
+  <script src="js/presentation.js"></script>
+</body>
+</html>

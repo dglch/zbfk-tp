@@ -1,0 +1,616 @@
+/* Custom styling for Google Sheets & Spreadsheet Processors Presentation */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #0F9D58;
+  --primary-dark: #0B8043;
+  --primary-light: #E6F4EA;
+  --primary-glow: rgba(15, 157, 88, 0.25);
+  --accent-blue: #1A73E8;
+  --accent-blue-light: #E8F0FE;
+  --accent-yellow: #F9AB00;
+  --accent-yellow-light: #FEF7E0;
+  --accent-red: #D93025;
+  --accent-red-light: #FCE8E6;
+  
+  --bg-dark: #0B0F19;
+  --bg-card: #151D2F;
+  --bg-card-hover: #1E293B;
+  --border-color: #2D3A54;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  
+  --sheet-grid-border: #334155;
+  --sheet-header-bg: #1E293B;
+  --sheet-cell-bg: #0F172A;
+  --sheet-selection: #0F9D58;
+}
+
+/* Global resets for Reveal.js container */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  background-color: var(--bg-dark) !important;
+  color: var(--text-main) !important;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal {
+  font-family: 'Inter', sans-serif !important;
+  color: var(--text-main) !important;
+  font-size: 26px !important;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.02em;
+  text-transform: none !important;
+}
+
+.reveal h1 {
+  font-size: 2.2em !important;
+  line-height: 1.15 !important;
+}
+
+.reveal h2 {
+  font-size: 1.6em !important;
+  line-height: 1.2 !important;
+  margin-bottom: 24px !important;
+}
+
+.reveal h3 {
+  font-size: 1.25em !important;
+  margin-bottom: 16px !important;
+}
+
+.reveal p, .reveal li {
+  line-height: 1.5 !important;
+  color: var(--text-muted);
+}
+
+.reveal strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.reveal code, .code-font {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Custom background decorative glow */
+.bg-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70vw;
+  height: 70vh;
+  background: radial-gradient(circle, rgba(15, 157, 88, 0.08) 0%, rgba(26, 115, 232, 0.05) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Slide Cards & Containers */
+.slide-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 22px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover {
+  border-color: rgba(15, 157, 88, 0.4);
+  transform: translateY(-2px);
+}
+
+.card-primary {
+  background: linear-gradient(135deg, rgba(15, 157, 88, 0.12) 0%, rgba(21, 29, 47, 0.95) 100%);
+  border: 1px solid rgba(15, 157, 88, 0.35);
+}
+
+.card-blue {
+  background: linear-gradient(135deg, rgba(26, 115, 232, 0.12) 0%, rgba(21, 29, 47, 0.95) 100%);
+  border: 1px solid rgba(26, 115, 232, 0.35);
+}
+
+.card-yellow {
+  background: linear-gradient(135deg, rgba(249, 171, 0, 0.12) 0%, rgba(21, 29, 47, 0.95) 100%);
+  border: 1px solid rgba(249, 171, 0, 0.35);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.badge-green {
+  background: rgba(15, 157, 88, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(15, 157, 88, 0.35);
+}
+
+.badge-blue {
+  background: rgba(26, 115, 232, 0.15);
+  color: #60A5FA;
+  border: 1px solid rgba(26, 115, 232, 0.35);
+}
+
+.badge-yellow {
+  background: rgba(249, 171, 0, 0.15);
+  color: #FBBF24;
+  border: 1px solid rgba(249, 171, 0, 0.35);
+}
+
+/* Pill / Tags */
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.82em;
+  background: #1E293B;
+  color: #E2E8F0;
+  border: 1px solid #334155;
+}
+
+/* Grid Layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Feature item */
+.feature-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  background: rgba(15, 157, 88, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(15, 157, 88, 0.3);
+}
+
+.feature-icon.blue {
+  background: rgba(26, 115, 232, 0.15);
+  color: #60A5FA;
+  border-color: rgba(26, 115, 232, 0.3);
+}
+
+.feature-icon.yellow {
+  background: rgba(249, 171, 0, 0.15);
+  color: #FBBF24;
+  border-color: rgba(249, 171, 0, 0.3);
+}
+
+.feature-icon.red {
+  background: rgba(217, 48, 37, 0.15);
+  color: #F87171;
+  border-color: rgba(217, 48, 37, 0.3);
+}
+
+/* Interactive Interactive Grid Component */
+.interactive-sheet {
+  background: #0F172A;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sheet-toolbar {
+  display: flex;
+  align-items: center;
+  background: #1E293B;
+  padding: 8px 14px;
+  border-bottom: 1px solid #334155;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.sheet-namebox {
+  background: #0F172A;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #38BDF8;
+  min-width: 50px;
+  text-align: center;
+}
+
+.sheet-fx-icon {
+  font-style: italic;
+  font-weight: 700;
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.sheet-formulabar {
+  flex-grow: 1;
+  background: #0F172A;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #F8FAFC;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.sheet-table th, .sheet-table td {
+  border: 1px solid #2D3A54;
+  padding: 8px 10px;
+  text-align: left;
+  user-select: none;
+}
+
+.sheet-table th {
+  background: #1A2234;
+  color: #94A3B8;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sheet-table th.row-hdr {
+  width: 36px;
+  background: #1A2234;
+  color: #94A3B8;
+}
+
+.sheet-table td {
+  background: #0D1322;
+  color: #E2E8F0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.sheet-table td:hover {
+  background: #1E293B;
+}
+
+.sheet-table td.selected {
+  outline: 2px solid #0F9D58;
+  outline-offset: -2px;
+  background: rgba(15, 157, 88, 0.15) !important;
+}
+
+.sheet-table td.highlight-col, .sheet-table td.highlight-row {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.sheet-table th.active-hdr {
+  background: #0F9D58 !important;
+  color: #FFFFFF !important;
+}
+
+/* Formula simulator */
+.formula-playground {
+  background: #111827;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.formula-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calc-input {
+  background: #1F2937;
+  border: 1px solid #4B5563;
+  color: #F3F4F6;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  width: 80px;
+  text-align: right;
+}
+
+.calc-input:focus {
+  outline: 2px solid #0F9D58;
+  border-color: transparent;
+}
+
+/* Quiz Component */
+.quiz-card {
+  background: #151D2F;
+  border: 1px solid #2D3A54;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  background: #0F172A;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #E2E8F0;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quiz-option:hover {
+  background: #1E293B;
+  border-color: #64748B;
+}
+
+.quiz-option.correct {
+  background: rgba(15, 157, 88, 0.25) !important;
+  border-color: #0F9D58 !important;
+  color: #34D399 !important;
+  font-weight: 600;
+}
+
+.quiz-option.wrong {
+  background: rgba(217, 48, 37, 0.25) !important;
+  border-color: #D93025 !important;
+  color: #F87171 !important;
+}
+
+.quiz-feedback {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  min-height: 24px;
+}
+
+/* UI Floating Navigation & Actions */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(45, 58, 84, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #FFFFFF;
+}
+
+.nav-brand img, .nav-brand svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.nav-btn-primary {
+  background: #0F9D58;
+  border-color: #0F9D58;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.nav-btn-primary:hover {
+  background: #0B8043;
+}
+
+/* Bottom status / help pill */
+.footer-hint {
+  position: fixed;
+  bottom: 16px;
+  left: 24px;
+  z-index: 100;
+  font-size: 0.78rem;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.footer-hint kbd {
+  background: #1E293B;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  color: #94A3B8;
+  font-family: inherit;
+}
+
+/* Modal styles for keyboard shortcuts */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #151D2F;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  max-width: 650px;
+  width: 100%;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #FFFFFF;
+}
+
+/* Fill Handle demonstration */
+.fill-handle-box {
+  position: relative;
+  border: 2px solid #0F9D58;
+  background: rgba(15, 157, 88, 0.1);
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  display: inline-block;
+}
+
+.fill-dot {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background: #0F9D58;
+  border: 1px solid #FFFFFF;
+  border-radius: 1px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Reveal.js controls override */
+.reveal .controls {
+  color: #0F9D58 !important;
+}
+
+.reveal .progress {
+  color: #0F9D58 !important;
+  height: 4px !important;
+}
+
+.reveal .progress span {
+  background-color: #0F9D58 !important;
+}
