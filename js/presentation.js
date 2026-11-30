@@ -15,11 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       history: true,
       center: false,
       transition: 'fade', // sleek subtle transition
-      backgroundTransition: 'fade',
-      keyboard: {
-        // custom key triggers if needed
-        191: () => toggleShortcutsModal() // '/' or '?' key
-      }
+      backgroundTransition: 'fade'
     });
   }
 
@@ -27,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initInteractiveSheet();
   initFormulaPlayground();
   initQuiz();
-  initModalAndControls();
 });
 
 /* 1. Interactive Spreadsheet Grid Logic */
@@ -153,68 +148,4 @@ function initQuiz() {
       });
     });
   });
-}
-
-/* 4. Controls, Fullscreen & Shortcuts Modal */
-function initModalAndControls() {
-  const modal = document.getElementById('shortcuts-modal');
-  const openBtn = document.getElementById('btn-shortcuts');
-  const closeBtn = document.getElementById('btn-close-modal');
-  const fullscreenBtn = document.getElementById('btn-fullscreen');
-  const overviewBtn = document.getElementById('btn-overview');
-
-  if (openBtn && modal) {
-    openBtn.addEventListener('click', () => {
-      modal.classList.add('active');
-    });
-  }
-
-  if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('active');
-    });
-  }
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('active');
-      }
-    });
-  }
-
-  // Toggle Fullscreen
-  if (fullscreenBtn) {
-    fullscreenBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      }
-    });
-  }
-
-  // Toggle Overview
-  if (overviewBtn && typeof Reveal !== 'undefined') {
-    overviewBtn.addEventListener('click', () => {
-      Reveal.toggleOverview();
-    });
-  }
-
-  // Escape key to close modal
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-      modal.classList.remove('active');
-      e.stopPropagation();
-    }
-  });
-}
-
-function toggleShortcutsModal() {
-  const modal = document.getElementById('shortcuts-modal');
-  if (modal) {
-    modal.classList.toggle('active');
-  }
 }
